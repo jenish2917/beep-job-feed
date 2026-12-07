@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest -q
+      - name: smoke the endpoint
+        run: |
+          python app.py &
+          sleep 2
+          curl -sf "http://127.0.0.1:8000/jobs?city=Pune&q=analyst" | python -c "import sys,json; d=json.load(sys.stdin); assert len(d)==1 and d[0]['title']=='Data Analyst', d"
