@@ -20,6 +20,12 @@ curl "http://127.0.0.1:8000/jobs?city=Pune&q=analyst"
 the title) and `fresher_only=0` to include posts that need experience. It
 returns a JSON array sorted newest first.
 
+**Live:** <https://job-feed-live-ckij48.freebuff.site/jobs?city=Pune&q=analyst>
+— a small demo page sits at the same origin. Cloudflare Workers cannot run
+Python, so that URL runs a JS port of `search` over the same `jobs.json`;
+`app.py` is the reference implementation, and the numbers match (164 fresher
+posts, 26 in Pune, 1 for Pune + analyst).
+
 ## Layout
 
 | path | what |
